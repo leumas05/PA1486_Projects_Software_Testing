@@ -7,7 +7,7 @@ PROTOCOL = 4
 
 output_file = open("dumpen.txt", "w")
 
-data = [8, 3, 97, -1, 67, 1007859396]
+data = [8, 3, "97", -1, 67, 1007859396]
 
 pickled_data = pickle.dumps(data, protocol=PROTOCOL)
 unpickled_data = pickle.loads(pickled_data)
