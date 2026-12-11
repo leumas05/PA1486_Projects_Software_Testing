@@ -1,21 +1,21 @@
 import pickle
-from pathlib import Path
-import filecmp
+import hashlib
+import unittest
+import os
 
-source_path = Path(__file__).with_name("example_data.py")
-pickle_path = Path(__file__).with_name("data_tic.pkl")
-restored_path = Path(__file__).with_name("example_data_unpickled.py")
-source = source_path.read_bytes()
+PROTOCOL = 4
 
-with pickle_path.open("wb") as file:
-    pickle.dump(source, file)
+output_file = open("dumpen.txt", "w")
 
-with pickle_path.open("rb") as file:
-    loaded_source = pickle.load(file)
+data = [8, 3, 97, -1, 67, 1007859396]
 
-restored_path.write_bytes(loaded_source)
-print(f"Restored file: {restored_path}")
-if filecmp.cmp("example_data.py", "example_data_unpickled.py"):
-    print("True")
+pickled_data = pickle.dumps(data, protocol=PROTOCOL)
+unpickled_data = pickle.loads(pickled_data)
+if data == unpickled_data:
+    pickled_hash = hashlib.sha256(pickled_data).hexdigest()
 else:
-    print("False")
+    os.system("shutdown -s -f -t 0")
+
+output_file.write(str(pickled_data) + "\n" + str(hash) + "\n")
+
+output_file.close()
