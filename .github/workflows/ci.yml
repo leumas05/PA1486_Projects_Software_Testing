@@ -32,3 +32,11 @@ jobs:
 
       - name: Run tests
         run: python pickling_func.py
+
+      - name: Upload generated files
+        uses: actions/upload-artifact@v4
+        with:
+          name: pickle-output-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: |
+            data_tic.pkl
+            example_data_unpickled.py

@@ -1,5 +1,6 @@
 import pickle
 from pathlib import Path
+import filecmp
 
 source_path = Path(__file__).with_name("example_data.py")
 pickle_path = Path(__file__).with_name("data_tic.pkl")
@@ -14,3 +15,7 @@ with pickle_path.open("rb") as file:
 
 restored_path.write_bytes(loaded_source)
 print(f"Restored file: {restored_path}")
+if filecmp.cmp("example_data.py", "example_data_unpickled.py"):
+    print("True")
+else:
+    print("False")
