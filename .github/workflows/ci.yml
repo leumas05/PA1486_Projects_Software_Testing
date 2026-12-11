@@ -27,11 +27,11 @@ jobs:
       - name: Run tests
         run: python pickling_func.py
 
-      - name: Upload hash
+      - name: Upload dumpen.txt
         uses: actions/upload-artifact@v4
         with:
           name: hash-${{ matrix.os }}-py${{ matrix.python-version }}
-          path: hash.txt
+          path: dumpen.txt
 
   compare:
     needs: test
@@ -44,20 +44,31 @@ jobs:
 
       - name: Compare hashes across all environments
         run: |
-          python3 -c '
+          python3 - << 'EOF'
+          from collections import defaultdict
           from pathlib import Path
           import sys
 
-          hashes = {}
-          for f in sorted(Path("all_hashes").rglob("hash.txt")):
+          groups = defaultdict(list)
+          for f in sorted(Path("all_hashes").rglob("dumpen.txt")):
               env = f.parent.name
-              hashes[env] = f.read_text().strip()
-              print(f"{env}: {hashes[env]}")
+              lines = f.read_text(encoding="utf-8").splitlines()
+              # Line 2 is pickled_hash; fall back to full file if only 1 line
+              h = lines[1].strip() if len(lines) > 1 else lines[0].strip()
+              groups[h].append(env)
+              print(f"{env:<30} : {h}")
 
-          unique_hashes = set(hashes.values())
-          if len(unique_hashes) == 1:
+          if not groups:
+              print("\nERROR: No dumpen.txt files were found!")
+              sys.exit(1)
+
+          if len(groups) == 1:
               print("\nSUCCESS: All environments produced the exact same hash!")
           else:
-              print("\nDIFFERENCE FOUND: Environments produced different hashes!")
+              print(f"\nDIFFERENCE FOUND: {len(groups)} different hashes:")
+              for idx, (h, envs) in enumerate(groups.items(), 1):
+                  print(f"\nGroup {idx} ({h}):")
+                  for env in envs:
+                      print(f"  - {env}")
               sys.exit(1)
-          '
+          EOF

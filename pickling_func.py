@@ -1,7 +1,7 @@
 import pickle
 import hashlib
 import unittest
-import os
+import sys
 
 PROTOCOL = 4
 
@@ -14,8 +14,8 @@ unpickled_data = pickle.loads(pickled_data)
 if data == unpickled_data:
     pickled_hash = hashlib.sha256(pickled_data).hexdigest()
 else:
-    os.system("shutdown -s -f -t 0")
+    sys.exit(1)
 
-output_file.write(str(pickled_data) + "\n" + str(hash) + "\n")
+output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
 output_file.close()
