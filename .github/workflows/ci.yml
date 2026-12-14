@@ -27,11 +27,14 @@ jobs:
       - name: Run tests
         run: python pickling_func.py
 
-      - name: Upload dumpen.txt
+      - name: Upload test results
         uses: actions/upload-artifact@v4
         with:
           name: hash-${{ matrix.os }}-py${{ matrix.python-version }}
-          path: dumpen.txt
+          path: |
+            list_test.txt
+            float_test.txt
+            float_test_calc.txt
 
   compare:
     needs: test
