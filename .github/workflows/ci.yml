@@ -53,7 +53,7 @@ jobs:
           from pathlib import Path
           import sys
 
-          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt", "float_test_infinity.txt"]
+          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt", "float_test_edge_case_zerp.txt", "float_test_infinity.txt"]
           failed = False
 
           for name in files:
