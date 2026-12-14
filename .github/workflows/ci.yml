@@ -48,30 +48,28 @@ jobs:
       - name: Compare hashes across all environments
         run: |
           python3 - << 'EOF'
-          from collections import defaultdict
           from pathlib import Path
           import sys
 
-          groups = defaultdict(list)
-          for f in sorted(Path("all_hashes").rglob("dumpen.txt")):
-              env = f.parent.name
-              lines = f.read_text(encoding="utf-8").splitlines()
-              # Line 2 is pickled_hash; fall back to full file if only 1 line
-              h = lines[1].strip() if len(lines) > 1 else lines[0].strip()
-              groups[h].append(env)
-              print(f"{env:<30} : {h}")
+          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt"]
+          failed = False
 
-          if not groups:
-              print("\nERROR: No dumpen.txt files were found!")
-              sys.exit(1)
+          for name in files:
+              print(f"\n--- {name} ---")
+              hashes = set()
 
-          if len(groups) == 1:
-              print("\nSUCCESS: All environments produced the exact same hash!")
-          else:
-              print(f"\nDIFFERENCE FOUND: {len(groups)} different hashes:")
-              for idx, (h, envs) in enumerate(groups.items(), 1):
-                  print(f"\nGroup {idx} ({h}):")
-                  for env in envs:
-                      print(f"  - {env}")
+              for path in sorted(Path("all_hashes").rglob(name)):
+                  env = path.parent.name
+                  hash_value = path.read_text().splitlines()[1].strip()
+                  hashes.add(hash_value)
+                  print(f"{env}: {hash_value}")
+
+              if len(hashes) != 1:
+                  print(f"FAIL: {name} hashes do not match!")
+                  failed = True
+              else:
+                  print(f"OK: {name} hashes match.")
+
+          if failed:
               sys.exit(1)
           EOF
