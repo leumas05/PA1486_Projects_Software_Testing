@@ -41,7 +41,12 @@ class FloatingPointAccuracy(unittest.TestCase):
         self.assertEqual(math.copysign(1.0, unpickled_data), math.copysign(1.0, zero))
         save_the_pickle(pickled_data, "float_test_edge_case_zero.txt")
 
-    
+    def test_float_infinity(self):
+        calc_result = 0.0 * float("inf")
+        pickled_data = pickle.dumps(calc_result, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(unpickled_data, calc_result)
+        save_the_pickle(pickled_data, "float_test_infinity.txt")
 
 if __name__ == "__main__":
     unittest.main()

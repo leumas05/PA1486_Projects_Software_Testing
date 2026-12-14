@@ -36,6 +36,7 @@ jobs:
             float_test.txt
             float_test_calc.txt
             float_test_edge_case_zero.txt
+            float_test_infinity.txt
 
   compare:
     needs: test
@@ -52,7 +53,7 @@ jobs:
           from pathlib import Path
           import sys
 
-          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt"]
+          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt", "float_test_infinity.txt"]
           failed = False
 
           for name in files:
