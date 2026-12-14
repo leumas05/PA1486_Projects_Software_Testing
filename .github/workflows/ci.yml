@@ -35,6 +35,7 @@ jobs:
             list_test.txt
             float_test.txt
             float_test_calc.txt
+            float_test_edge_case_zero.txt
 
   compare:
     needs: test

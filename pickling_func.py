@@ -1,6 +1,7 @@
 import pickle
 import hashlib
 import unittest
+import math
 
 PROTOCOL = 4
 
@@ -32,6 +33,15 @@ class FloatingPointAccuracy(unittest.TestCase):
         unpickled_data = pickle.loads(pickled_data)
         self.assertEqual(unpickled_data, calc_result)
         save_the_pickle(pickled_data, "float_test_calc.txt")
+
+    def test_float_edge_case_zero(self):
+        zero = -0.0
+        pickled_data = pickle.dumps(zero, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(math.copysign(1.0, unpickled_data), math.copysign(1.0, zero))
+        save_the_pickle(pickled_data, "float_test_edge_case_zero.txt")
+
+    
 
 if __name__ == "__main__":
     unittest.main()
