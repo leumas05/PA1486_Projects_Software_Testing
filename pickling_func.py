@@ -1,21 +1,31 @@
 import pickle
 import hashlib
 import unittest
-import sys
 
 PROTOCOL = 4
 
-output_file = open("dumpen.txt", "w")
+class StandardListTest(unittest.TestCase):
+    def test_list(self):
+        data_list = [8, 3, "97", -1, 67, 1007859396]
+        pickled_data = pickle.dumps(data_list, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(data_list, unpickled_data)
+        pickled_hash = hashlib.sha256(pickled_data).hexdigest()
+        with open("dumpen.txt", "w") as output_file:
+            output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
-data = [8, 3, "97", -1, 67, 1007859396]
+class FloatingPointAccuracy(unittest.TestCase):
+    def test_float_pickle(self):
+        float_nr = 0.111111111111111111
+        pickled_data = pickle.dumps(float_nr,protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(float_nr, unpickled_data)
+        pickled_hash = hashlib.sha256(pickled_data).hexdigest()
+        with open("dumpen.txt", "w") as output_file:
+            output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
-pickled_data = pickle.dumps(data, protocol=PROTOCOL)
-unpickled_data = pickle.loads(pickled_data)
-if data == unpickled_data:
-    pickled_hash = hashlib.sha256(pickled_data).hexdigest()
-else:
-    sys.exit(1)
+    def test_float_pickle_calc(self):
+        pass
 
-output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
-
-output_file.close()
+if __name__ == "__main__":
+    unittest.main()
