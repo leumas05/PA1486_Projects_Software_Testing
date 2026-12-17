@@ -3,4 +3,5 @@ float_test.txt
 float_test_calc.txt
 float_test_edge_case_zero.txt
 float_test_infinity.txt
-float_test_infinity.txt
+float_test_negative_infinity.txt
+float_test_nan.txt

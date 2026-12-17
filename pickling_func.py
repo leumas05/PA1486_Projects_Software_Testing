@@ -4,12 +4,13 @@ import unittest
 import math
 
 PROTOCOL = 4
-
-def save_the_pickle(pickled_data, filename):
+# helper function. recieves pickled data and saves it together with its SHA-256 hash for later comparison
+def save_the_pickle(pickled_data, filename): 
     pickled_hash = hashlib.sha256(pickled_data).hexdigest()
     with open(filename, "w") as output_file:
         output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
+#Tests so a list of different datatypes is the same 
 class StandardListTest(unittest.TestCase):
     def test_list(self):
         data_list = [8, 3, "97", -1, 67, 1007859396]
@@ -18,7 +19,8 @@ class StandardListTest(unittest.TestCase):
         self.assertEqual(data_list, unpickled_data)
         save_the_pickle(pickled_data, "list_test.txt")
 
-class FloatingPointAccuracy(unittest.TestCase):
+####################################### Floating point accuracy test cases #########################################
+#tests tat a floating point number has the exact same value
     def test_float_pickle(self):
         float_nr = 0.111111111111111111
         pickled_data = pickle.dumps(float_nr, protocol=PROTOCOL)
@@ -26,6 +28,7 @@ class FloatingPointAccuracy(unittest.TestCase):
         self.assertEqual(float_nr, unpickled_data)
         save_the_pickle(pickled_data, "float_test.txt")
 
+# Result of a floating point calculation is exact same value
     def test_float_pickle_calc(self):
         float_nr = 0.111111111111111111
         calc_result = (1 / 3) * float_nr
@@ -34,19 +37,37 @@ class FloatingPointAccuracy(unittest.TestCase):
         self.assertEqual(unpickled_data, calc_result)
         save_the_pickle(pickled_data, "float_test_calc.txt")
 
+#We check if the negative sign remains after pickling !!PROBLEM!! IT DOES NOT CHECK IF ITS THE SAME NUMBER
     def test_float_edge_case_zero(self):
         zero = -0.0
         pickled_data = pickle.dumps(zero, protocol=PROTOCOL)
         unpickled_data = pickle.loads(pickled_data)
         self.assertEqual(math.copysign(1.0, unpickled_data), math.copysign(1.0, zero))
         save_the_pickle(pickled_data, "float_test_edge_case_zero.txt")
-
+        
+# We check that positive infinity remains the same
     def test_float_infinity(self):
-        calc_result = 0.0 * float("inf")
+        calc_result = float("inf")
+        pickled_data = pickle.dumps(calc_result, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(calc_result, unpickled_data)
+        save_the_pickle(pickled_data, "float_test_infinity.txt")
+# same for negative infinity 
+    def test_float_negative_infinity(self):
+        calc_result = float("-inf")
+        pickled_data = pickle.dumps(calc_result, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(calc_result,unpickled_data)
+        save_the_pickle(pickled_data, "float_test_negative_infinity.txt")
+        
+# We check that NaN (Not a Number) remains
+    def test_float_nan(self):
+        calc_result = float("nan")
         pickled_data = pickle.dumps(calc_result, protocol=PROTOCOL)
         unpickled_data = pickle.loads(pickled_data)
         self.assertTrue(math.isnan(unpickled_data))
-        save_the_pickle(pickled_data, "float_test_infinity.txt")
-
+        save_the_pickle(pickled_data, "float_test_nan.txt")
+        
+################################################ END floating point ##########################################################
 if __name__ == "__main__":
     unittest.main()
