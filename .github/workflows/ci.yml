@@ -75,11 +75,11 @@ jobs:
               env = path.parent.name
               hash_value = path.read_text().splitlines()[1].strip()
               hashes.add(hash_value)
-              print(f"{env}: {hash_value}")
+              print(f"\033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
 
           if len(hashes) != 1:
-              print(f"FAIL: {name} hashes do not match!")
+              print(f"\033[31mFAIL: {name} hashes do not match!")
               sys.exit(1)
 
-          print(f"OK: {name} hashes match.")
+          print(f"\033[32mOK: {name} hashes match.")
           EOF
