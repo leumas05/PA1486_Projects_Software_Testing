@@ -10,8 +10,10 @@ def save_the_pickle(pickled_data, filename):
     with open(filename, "w") as output_file:
         output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
-#Tests so a list of different datatypes is the same 
-class StandardListTest(unittest.TestCase):
+
+class StandardListTests(unittest.TestCase):
+    
+    #Tests so a list of different datatypes is the same 
     def test_list(self):
         data_list = [8, 3, "97", -1, 67, 1007859396]
         pickled_data = pickle.dumps(data_list, protocol=PROTOCOL)
@@ -20,6 +22,7 @@ class StandardListTest(unittest.TestCase):
         save_the_pickle(pickled_data, "list_test.txt")
 
 ####################################### Floating point accuracy test cases #########################################
+class FloatingPointAccuracyTests(unittest.TestCase):
 #tests tat a floating point number has the exact same value
     def test_float_pickle(self):
         float_nr = 0.111111111111111111
@@ -68,6 +71,19 @@ class StandardListTest(unittest.TestCase):
         self.assertTrue(math.isnan(unpickled_data))
         save_the_pickle(pickled_data, "float_test_nan.txt")
         
-################################################ END floating point ##########################################################
+
+####################################### recursive data structure test cases #########################################
+class RecursiveDataStructuresTests(unittest.TestCase): 
+    # check so that a recursive list has its values and self-reference
+    def test_recursive_list(self): 
+        data_list = [1,2,3]
+        data_list.append(data_list)
+        pickled_data = pickle.dumps(data_list, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(data_list[:3], unpickled_data[:3])
+        self.assertIs(unpickled_data[3], unpickled_data) # we verify if the list actually is the same as the list the 4th item refers to 
+        save_the_pickle(pickled_data, "recursive_list_test.txt")
+
+
 if __name__ == "__main__":
     unittest.main()

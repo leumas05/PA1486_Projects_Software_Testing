@@ -39,6 +39,7 @@ jobs:
             float_test_infinity.txt
             float_test_negative_infinity.txt
             float_test_nan.txt
+            recursive_list_test.txt
 
   compare:
     needs: test
@@ -55,7 +56,7 @@ jobs:
           from pathlib import Path
           import sys
 
-          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt", "float_test_edge_case_zero.txt", "float_test_infinity.txt", "float_test_negative_infinity.txt", "float_test_nan.txt"]
+          files = ["list_test.txt", "float_test.txt", "float_test_calc.txt", "float_test_edge_case_zero.txt", "float_test_infinity.txt", "float_test_negative_infinity.txt", "float_test_nan.txt", "recursive_list_test.txt"]
           failed = False
 
           for name in files:

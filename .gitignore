@@ -5,3 +5,4 @@ float_test_edge_case_zero.txt
 float_test_infinity.txt
 float_test_negative_infinity.txt
 float_test_nan.txt
+recursive_list_test.txt
