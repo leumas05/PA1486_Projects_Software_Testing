@@ -2,8 +2,6 @@ import pickle
 import hashlib
 import unittest
 import math
-import io
-from PIL import Image
 
 PROTOCOL = 4
 # helper function. recieves pickled data and saves it together with its SHA-256 hash for later comparison
@@ -106,7 +104,7 @@ class RecursiveDataStructuresTests(unittest.TestCase):
 class ImageDataTests(unittest.TestCase):
     # check so that an image data is the same after pickling and unpickling
     def test_image_data(self):
-        with open("img\cat.jpg", "rb") as f:
+        with open("img/cat.jpg", "rb") as f:
             img_bytes = f.read()
         pickled_data = pickle.dumps(img_bytes, protocol=PROTOCOL)
         unpickled_data = pickle.loads(pickled_data)
