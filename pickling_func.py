@@ -3,13 +3,16 @@ import hashlib
 import unittest
 import math
 from pathlib import Path
+import os
 
 PROTOCOL = 4
 
+OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "."))
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 # helper function. recieves pickled data and saves it together with its SHA-256 hash for later comparison
 def save_the_pickle(pickled_data, filename): 
     pickled_hash = hashlib.sha256(pickled_data).hexdigest()
-    with open(filename, "w") as output_file:
+    with open(OUTPUT_DIR / filename, "w") as output_file:
         output_file.write(str(pickled_data) + "\n" + pickled_hash + "\n")
 
 class TestClassPerson:

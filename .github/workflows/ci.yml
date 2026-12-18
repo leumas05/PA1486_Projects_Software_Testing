@@ -24,43 +24,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run tests
-        run: python pickling_func.py
+      - name: Run tests (3 gånger samma vm)
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            echo "=== Run $i ==="
+            OUTPUT_DIR="results/run_$i" python pickling_func.py
+          done
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
         with:
           name: hash-${{ matrix.os }}-py${{ matrix.python-version }}
-          path: |
-            list_test.txt
-            none_test.txt
-            boolean_test.txt
-            int_test.txt
-            large_int_test.txt
-            negativ_int_test.txt
-            ascii_str_test.txt
-            bytes_test.txt
-            tuple_test.txt
-            dict_test.txt
-            set_test.txt
-            frozen_set_test.txt
-            nested_dict_test.txt
-            float_test.txt
-            float_test_calc.txt
-            float_test_edge_case_zero.txt
-            float_test_infinity.txt
-            float_test_negative_infinity.txt
-            float_test_nan.txt
-            recursive_list_test.txt
-            float_test_invalid_calculation.txt
-            recursive_dict_test.txt
-            mutual_recursive_test.txt
-            shared_reference_tree_test.txt
-            class_test.txt
-            img_bytes_test.txt
-            float_test_very_small_number.txt
-            float_test_very_big_number.txt
-            img_path_test.txt
+          path: results/
 
   compare:
     needs: test
@@ -97,13 +73,25 @@ jobs:
               print(f"\n\033[36m=== {name} ===\033[0m")
               hashes = set()
 
+              vm_hashar = {}
+              vm_error = False
+
               for path in sorted(base.rglob(name)):
-                  env = path.parent.name
+                  env = path.parent.parent.name
                   hash_value = path.read_text().splitlines()[1].strip()
                   hashes.add(hash_value)
                   print(f"\033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
 
-              if len(hashes) != 1:
+                  if env not in vm_hashar:
+                    vm_hashar[env] = hash_value
+                  elif vm_hashar[env] != hash_value:
+                    vm_error = True
+
+              if vm_error:
+                print(f"\033[31mFAIL: {name} differed on same VM\033[0m")
+                failed.append(name)
+                summary_lines.append(f"| `{name}` | ❌ | - |")
+              elif len(hashes) != 1:
                   print(f"\033[31mFAIL: {name} hashes do not match!\033[0m")
                   failed.append(name)
                   summary_lines.append(f"| `{name}` | ⚠️ | {len(hashes)} |")
