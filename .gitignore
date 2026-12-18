@@ -1,4 +1,16 @@
 list_test.txt
+none_test.txt
+boolean_test.txt
+int_test.txt
+large_int_test.txt
+negativ_int_test.txt
+ascii_str_test.txt
+bytes_test.txt
+tuple_test.txt
+dict_test.txt
+set_test.txt
+frozen_set_test.txt
+nested_dict_test.txt
 float_test.txt
 float_test_calc.txt
 float_test_edge_case_zero.txt
@@ -8,4 +20,9 @@ float_test_nan.txt
 recursive_list_test.txt
 float_test_invalid_calculation.txt
 recursive_dict_test.txt
+mutual_recursive_test.txt
+shared_reference_tree_test.txt
+class_test.txt
 img_bytes_test.txt
+float_test_very_small_number.txt
+float_test_very_big_number.txt
