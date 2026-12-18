@@ -71,6 +71,13 @@ class FloatingPointAccuracyTests(unittest.TestCase):
         self.assertTrue(math.isnan(unpickled_data))
         save_the_pickle(pickled_data, "float_test_nan.txt")
         
+    def test_float_invalid_calculation(self):
+        calc_result = 0.0 * float("inf")
+        pickled_data = pickle.dumps(calc_result, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertTrue(math.isnan(unpickled_data))
+        save_the_pickle(pickled_data, "float_test_invalid_calculation.txt")
+        
 
 ####################################### recursive data structure test cases #########################################
 class RecursiveDataStructuresTests(unittest.TestCase): 
