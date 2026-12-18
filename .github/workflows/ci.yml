@@ -42,6 +42,7 @@ jobs:
             recursive_list_test.txt
             float_test_invalid_calculation.txt
             recursive_dict_test.txt
+            img_bytes_test.txt
 
   compare:
     needs: test
@@ -60,6 +61,7 @@ jobs:
           - recursive_list_test.txt
           - float_test_invalid_calculation.txt
           - recursive_dict_test.txt
+          - img_bytes_test.txt
     steps:
       - name: Download all hashes
         uses: actions/download-artifact@v4
