@@ -60,6 +60,7 @@ jobs:
             img_bytes_test.txt
             float_test_very_small_number.txt
             float_test_very_big_number.txt
+            img_path_test.txt
 
   compare:
     needs: test
