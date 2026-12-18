@@ -306,9 +306,4 @@ class ImageDataTests(unittest.TestCase):
         save_the_pickle(pickled_data, "img_path_test.txt")
 
 if __name__ == "__main__":
-    folder = "1"
-    unittest.main(folder)
-    folder = "2"
-    unittest.main(folder)
-    folder = "3"
-    unittest.main(folder)
+    unittest.main()
