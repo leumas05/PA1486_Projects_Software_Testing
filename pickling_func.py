@@ -20,7 +20,7 @@ class TestNestedClassGroup:
     def __init__(self, name, person):
         self.name = name
         self.person = person
-
+ 
 ####################################### Primitive Data type test cases #########################################
 class PrimitiveDataTypes(unittest.TestCase):
     # Testing primitive data types
@@ -298,4 +298,9 @@ class ImageDataTests(unittest.TestCase):
         save_the_pickle(pickled_data, "img_bytes_test.txt")
 
 if __name__ == "__main__":
-    unittest.main()
+    folder = "1"
+    unittest.main(folder)
+    folder = "2"
+    unittest.main(folder)
+    folder = "3"
+    unittest.main(folder)
