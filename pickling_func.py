@@ -102,7 +102,6 @@ class RecursiveDataStructuresTests(unittest.TestCase):
 
 ##################################### Image data test cases #####################################################
 class ImageDataTests(unittest.TestCase):
-    # check so that an image data is the same after pickling and unpickling
     def test_image_data(self):
         with open("img/cat.jpg", "rb") as f:
             img_bytes = f.read()
