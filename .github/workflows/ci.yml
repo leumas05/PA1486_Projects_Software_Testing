@@ -80,7 +80,7 @@ jobs:
                   env = path.parent.parent.name
                   hash_value = path.read_text().splitlines()[1].strip()
                   hashes.add(hash_value)
-                  print(f"\033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
+                  print(f"\033[38;5;213m{path.parent.name}:\033[0m \033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
 
                   if env not in vm_hashar:
                     vm_hashar[env] = hash_value
