@@ -43,6 +43,7 @@ jobs:
             float_test_invalid_calculation.txt
             recursive_dict_test.txt
             img_bytes_test.txt
+            img_path_test.txt
 
   compare:
     needs: test

@@ -2,6 +2,7 @@ import pickle
 import hashlib
 import unittest
 import math
+from pathlib import Path
 
 PROTOCOL = 4
 # helper function. recieves pickled data and saves it together with its SHA-256 hash for later comparison
@@ -109,6 +110,13 @@ class ImageDataTests(unittest.TestCase):
         unpickled_data = pickle.loads(pickled_data)
         self.assertEqual(img_bytes, unpickled_data)
         save_the_pickle(pickled_data, "img_bytes_test.txt")
+
+    def test_image_path(self):
+        img_path = Path("img/cat.jpg")
+        pickled_data = pickle.dumps(img_path, protocol=PROTOCOL)
+        unpickled_data = pickle.loads(pickled_data)
+        self.assertEqual(img_path, unpickled_data)
+        save_the_pickle(pickled_data, "img_path_test.txt")
 
 if __name__ == "__main__":
     unittest.main()
