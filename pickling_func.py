@@ -97,7 +97,7 @@ class RecursiveDataStructuresTests(unittest.TestCase):
         pickled_data = pickle.dumps(data_dict, protocol=PROTOCOL)
         unpickled_data = pickle.loads(pickled_data)
         self.assertEqual(data_dict["name"], unpickled_data["name"])
-        self.assertIs(data_dict["dict"], unpickled_data) # we verify if the dict actually refers to itself
+        self.assertIs(unpickled_data["dict"], unpickled_data) # we verify if the dict actually refers to itself
         save_the_pickle(pickled_data, "recursive_dict_test.txt")
 
 if __name__ == "__main__":
