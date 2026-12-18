@@ -7,3 +7,4 @@ float_test_negative_infinity.txt
 float_test_nan.txt
 recursive_list_test.txt
 float_test_invalid_calculation.txt
+recursive_dict_test.txt
