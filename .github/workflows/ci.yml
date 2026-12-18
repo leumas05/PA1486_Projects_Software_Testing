@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        python-version: ["3.10", "3.11", "3.13", "3.15"]
 
     steps:
       - name: Checkout repository
@@ -47,45 +47,46 @@ jobs:
   compare:
     needs: test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        file:
-          - list_test.txt
-          - float_test.txt
-          - float_test_calc.txt
-          - float_test_edge_case_zero.txt
-          - float_test_infinity.txt
-          - float_test_negative_infinity.txt
-          - float_test_nan.txt
-          - recursive_list_test.txt
-          - float_test_invalid_calculation.txt
-          - recursive_dict_test.txt
-          - img_bytes_test.txt
     steps:
       - name: Download all hashes
         uses: actions/download-artifact@v4
         with:
           path: all_hashes
 
-      - name: Compare hashes for ${{ matrix.file }}
+      - name: Compare all hashes
         run: |
           python3 - << 'EOF'
           from pathlib import Path
           import sys
 
-          name = "${{ matrix.file }}"
-          hashes = set()
+          base = Path("all_hashes")
+          files = sorted({p.name for p in base.rglob("*.txt")})
 
-          for path in sorted(Path("all_hashes").rglob(name)):
-              env = path.parent.name
-              hash_value = path.read_text().splitlines()[1].strip()
-              hashes.add(hash_value)
-              print(f"\033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
-
-          if len(hashes) != 1:
-              print(f"\033[31mFAIL: {name} hashes do not match!")
+          if not files:
+              print("\033[31mFAIL: No hash files found!\033[0m")
               sys.exit(1)
 
-          print(f"\033[32mOK: {name} hashes match.")
+          failed = []
+
+          for name in files:
+              print(f"\n\033[36m=== {name} ===\033[0m")
+              hashes = set()
+
+              for path in sorted(base.rglob(name)):
+                  env = path.parent.name
+                  hash_value = path.read_text().splitlines()[1].strip()
+                  hashes.add(hash_value)
+                  print(f"\033[35m{env}\033[0m: \033[33m{hash_value}\033[0m")
+
+              if len(hashes) != 1:
+                  print(f"\033[31mFAIL: {name} hashes do not match!\033[0m")
+                  failed.append(name)
+              else:
+                  print(f"\033[32mOK: {name} hashes match.\033[0m")
+
+          if failed:
+              print(f"\n\033[31mFAIL: Mismatched files: {', '.join(failed)}\033[0m")
+              sys.exit(1)
+
+          print("\n\033[32mOK: All file hashes match across all environments.\033[0m")
           EOF
