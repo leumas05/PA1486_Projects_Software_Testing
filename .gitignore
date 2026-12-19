@@ -26,3 +26,5 @@ class_test.txt
 img_bytes_test.txt
 float_test_very_small_number.txt
 float_test_very_big_number.txt
+__pycache__/
+*.pyc
